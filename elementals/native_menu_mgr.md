@@ -95,6 +95,7 @@ sequenceDiagram
 
 ### Ejemplo: elegir antes del partido
 
+{% raw %}
 ```cpp
 using NMM = NativeMenuManager;
 
@@ -114,6 +115,7 @@ void initialize() {
     bool vision = r.items[3].value;       // el interruptor quedó activado o no
 }
 ```
+{% endraw %}
 
 @nov En este ejemplo, la persona mueve el cursor con los botones, cambia la alianza y la visión, y al final elige **Iniciar**. Entonces el programa continúa y lee lo que quedó marcado.
 
@@ -240,6 +242,7 @@ struct NativeMenuManager::Pages { std::vector<Page> pages; };
 
 @nov La plantilla de **páginas**: una lista de `Page`. Con los botones laterales cambias de página y con el del centro eliges la que estás viendo.
 
+{% raw %}
 ```cpp
 NMM::show(NMM::Pages{{
     {"Autonomo", "Derecha",   {"Empieza en la esquina", "Toma 2 pines", "Tiempo: 12 s"}},
@@ -248,6 +251,7 @@ NMM::show(NMM::Pages{{
 NMM::wait_menu_response();
 int elegida = NMM::get_last_menu_response().selected; // 0 = Derecha, 1 = Izquierda
 ```
+{% endraw %}
 
 @dev En `Pages`, Enter siempre finaliza el menú con `selected` igual al índice de la página mostrada. `Response::items` queda vacío.
 
