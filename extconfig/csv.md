@@ -65,7 +65,6 @@ stateDiagram-v2
 
 ## Ejemplo: registrar el recorrido del robot
 
-{% raw %}
 ```cpp
 void autonomous() {
     ExtConfig::CSV::write_all("odom.csv", {{"t_ms", "x", "y", "h"}}); // primera fila: títulos
@@ -80,7 +79,6 @@ void autonomous() {
     }
 }
 ```
-{% endraw %}
 
 @nov El "autónomo" es la parte del partido en la que el robot se mueve solo, sin control humano. Las variables `x`, `y` y `h` serían la posición y la dirección del robot, que aquí damos por conocidas.
 

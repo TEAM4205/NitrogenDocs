@@ -4,7 +4,7 @@
 // niveles = párrafos "@nov ..." / "@dev ..." y bloques "::: nov" / "::: dev" (se muestra uno según el interruptor).
 (() => {
   const CORE = new URL('.', document.currentScript.src).href;
-  const ROOT = new URL('../', CORE).href;
+  const ROOT = CORE; // core.js vive en la raíz del repo, así que ROOT incluye /NitrogenDocs/
   const MERMAID = 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js';
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
