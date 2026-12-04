@@ -170,7 +170,7 @@
       current = page;
       let md;
       try {
-        const r = await fetch(ROOT + page);
+        const r = await fetch(ROOT + page, { cache: 'no-cache' });
         if (!r.ok) throw Error(r.status + ' ' + r.statusText);
         md = await r.text();
       } catch (e) {
@@ -190,7 +190,7 @@
   async function nav() {
     let secciones = [];
     try {
-      secciones = await (await fetch(CORE + 'nav.json')).json();
+      secciones = await (await fetch(CORE + 'nav.json', { cache: 'no-cache' })).json();
     } catch (e) {
       $('#nav').append(Nitro.el('div', { class: 'w-error' }, 'core/nav.json inválido: ' + e.message));
     }
@@ -217,7 +217,7 @@
   let indice;
   const cargar = () => indice ??= Promise.all(flat.map(async p => {
     try {
-      const t = await (await fetch(ROOT + p.ruta)).text();
+      const t = await (await fetch(ROOT + p.ruta, { cache: 'no-cache' })).text();
       return { ...p, texto: t.replace(/^(:::.*|@(nov|dev)\s+)/gm, '').replace(/[`*#>|]/g, '') };
     } catch { return { ...p, texto: '' }; }
   }));
