@@ -1,0 +1,342 @@
+{
+ "_fuente": "Coordenadas: VEX VR Override playground (api.vex.com/vr/home/playgrounds/v5rc_override.html), mm -> in con 600 mm = 24 in. Medidas: manual V5RC Override v2.1.",
+ "_aproximado": "Tamaño de goals y loaders, forma de la cinta de autonomo/midfield, y loaders azules (por simetria) son aproximados. Los 16 marcadores grises son posiciones iniciales de pin/cup sin distinguir cual es cual.",
+ "robot": {
+  "ancho": 15,
+  "largo": 15
+ },
+ "elementos": [
+  {
+   "puntos": [
+    [
+     0,
+     24
+    ],
+    [
+     24,
+     0
+    ],
+    [
+     0,
+     -24
+    ],
+    [
+     -24,
+     0
+    ]
+   ],
+   "contorno": true,
+   "color": "blanco",
+   "grosor": 1
+  },
+  {
+   "x": -72,
+   "y": 72,
+   "x2": -12,
+   "y2": 12,
+   "color": "blanco",
+   "grosor": 1
+  },
+  {
+   "x": 12,
+   "y": -12,
+   "x2": 72,
+   "y2": -72,
+   "color": "blanco",
+   "grosor": 1
+  },
+  {
+   "x": 0.0,
+   "y": 71.2,
+   "w": 25.8,
+   "h": 1.6,
+   "color": "gris"
+  },
+  {
+   "x": 0.0,
+   "y": -71.2,
+   "w": 25.8,
+   "h": 1.6,
+   "color": "gris"
+  },
+  {
+   "x": 71.2,
+   "y": 0.0,
+   "w": 1.6,
+   "h": 25.8,
+   "color": "gris"
+  },
+  {
+   "x": -71.2,
+   "y": 0.0,
+   "w": 1.6,
+   "h": 25.8,
+   "color": "gris"
+  },
+  {
+   "x": -69.6,
+   "y": 59.6,
+   "w": 5,
+   "color": "rojo"
+  },
+  {
+   "x": -69.6,
+   "y": -59.6,
+   "w": 5,
+   "color": "rojo"
+  },
+  {
+   "x": 69.6,
+   "y": 59.6,
+   "w": 5,
+   "color": "azul"
+  },
+  {
+   "x": 69.6,
+   "y": -59.6,
+   "w": 5,
+   "color": "azul"
+  },
+  {
+   "x": -24.0,
+   "y": 69.8,
+   "r": 1.6,
+   "color": "gris"
+  },
+  {
+   "x": 24.0,
+   "y": 69.8,
+   "r": 1.6,
+   "color": "gris"
+  },
+  {
+   "x": -48.0,
+   "y": 48.0,
+   "r": 1.6,
+   "color": "gris"
+  },
+  {
+   "x": 48.0,
+   "y": 48.0,
+   "r": 1.6,
+   "color": "gris"
+  },
+  {
+   "x": -69.8,
+   "y": 24.0,
+   "r": 1.6,
+   "color": "gris"
+  },
+  {
+   "x": -24.0,
+   "y": 24.0,
+   "r": 1.6,
+   "color": "gris"
+  },
+  {
+   "x": 24.0,
+   "y": 24.0,
+   "r": 1.6,
+   "color": "gris"
+  },
+  {
+   "x": 69.8,
+   "y": 24.0,
+   "r": 1.6,
+   "color": "gris"
+  },
+  {
+   "x": -69.8,
+   "y": -24.0,
+   "r": 1.6,
+   "color": "gris"
+  },
+  {
+   "x": -24.0,
+   "y": -24.0,
+   "r": 1.6,
+   "color": "gris"
+  },
+  {
+   "x": 24.0,
+   "y": -24.0,
+   "r": 1.6,
+   "color": "gris"
+  },
+  {
+   "x": 69.8,
+   "y": -24.0,
+   "r": 1.6,
+   "color": "gris"
+  },
+  {
+   "x": -48.0,
+   "y": -48.0,
+   "r": 1.6,
+   "color": "gris"
+  },
+  {
+   "x": 48.0,
+   "y": -48.0,
+   "r": 1.6,
+   "color": "gris"
+  },
+  {
+   "x": -24.0,
+   "y": -69.8,
+   "r": 1.6,
+   "color": "gris"
+  },
+  {
+   "x": 24.0,
+   "y": -69.8,
+   "r": 1.6,
+   "color": "gris"
+  },
+  {
+   "x": 0.0,
+   "y": 24.0,
+   "r": 1.6,
+   "color": "gris"
+  },
+  {
+   "x": 0.0,
+   "y": 24.0,
+   "r": 0.8,
+   "color": "rojo",
+   "color2": "azul"
+  },
+  {
+   "x": 24.0,
+   "y": 0.0,
+   "r": 1.6,
+   "color": "gris"
+  },
+  {
+   "x": 24.0,
+   "y": 0.0,
+   "r": 0.8,
+   "color": "rojo",
+   "color2": "azul"
+  },
+  {
+   "x": 0.0,
+   "y": -24.0,
+   "r": 1.6,
+   "color": "gris"
+  },
+  {
+   "x": 0.0,
+   "y": -24.0,
+   "r": 0.8,
+   "color": "rojo",
+   "color2": "azul"
+  },
+  {
+   "x": -24.0,
+   "y": 0.0,
+   "r": 1.6,
+   "color": "gris"
+  },
+  {
+   "x": -24.0,
+   "y": 0.0,
+   "r": 0.8,
+   "color": "rojo",
+   "color2": "azul"
+  },
+  {
+   "x": 0.0,
+   "y": 0.0,
+   "r": 5,
+   "lados": 8,
+   "color": "negro"
+  },
+  {
+   "x": 0.0,
+   "y": 0.0,
+   "r": 0.8,
+   "color": "amarillo"
+  },
+  {
+   "x": -24.0,
+   "y": 48.0,
+   "r": 4.5,
+   "lados": 8,
+   "color": "negro"
+  },
+  {
+   "x": -24.0,
+   "y": 48.0,
+   "r": 0.8,
+   "color": "amarillo"
+  },
+  {
+   "x": -48.0,
+   "y": 24.0,
+   "r": 4.5,
+   "lados": 8,
+   "color": "negro"
+  },
+  {
+   "x": -48.0,
+   "y": 24.0,
+   "r": 0.8,
+   "color": "amarillo"
+  },
+  {
+   "x": 48.0,
+   "y": -24.0,
+   "r": 4.5,
+   "lados": 8,
+   "color": "negro"
+  },
+  {
+   "x": 48.0,
+   "y": -24.0,
+   "r": 0.8,
+   "color": "amarillo"
+  },
+  {
+   "x": 24.0,
+   "y": -48.0,
+   "r": 4.5,
+   "lados": 8,
+   "color": "negro"
+  },
+  {
+   "x": 24.0,
+   "y": -48.0,
+   "r": 0.8,
+   "color": "amarillo"
+  },
+  {
+   "x": -48.0,
+   "y": -24.0,
+   "r": 4.5,
+   "lados": 8,
+   "color": "rojo"
+  },
+  {
+   "x": -24.0,
+   "y": -48.0,
+   "r": 4.5,
+   "lados": 8,
+   "color": "rojo"
+  },
+  {
+   "x": 24.0,
+   "y": 48.0,
+   "r": 4.5,
+   "lados": 8,
+   "color": "azul"
+  },
+  {
+   "x": 48.0,
+   "y": 24.0,
+   "r": 4.5,
+   "lados": 8,
+   "color": "azul"
+  }
+ ]
+}
