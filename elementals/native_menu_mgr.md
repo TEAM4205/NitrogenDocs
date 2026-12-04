@@ -22,16 +22,17 @@
 
 @dev El cursor es circular. En una lista se salta los ítems no seleccionables (`Text` y `Blank`).
 
-## Dos tipos de menú
+## Tres tipos de menú
 
-@nov Hay dos "plantillas" para elegir según lo que necesites:
+@nov Hay tres "plantillas" para elegir según lo que necesites:
 
-@dev Hay dos plantillas, que se muestran con las dos sobrecargas de `show`:
+@dev Hay tres plantillas, que se muestran con las tres sobrecargas de `show`:
 
 | Plantilla | Cuándo usarla |
 |---|---|
 | [`MenuList`](#menulist) | Una lista de renglones: textos, botones, interruptores y casillas. Sirve para configurar cosas |
 | [`Pages`](#pages) | Una colección de "páginas" con título y descripción. Sirve para elegir entre opciones que necesitan explicación, como una lista de autónomos |
+| [`Dialog`](#dialog) | Un aviso tipo "Warning": título, mensaje y unos cuantos botones. Sirve para confirmar o avisar algo |
 
 ### Cómo se ve un MenuList
 
@@ -68,6 +69,21 @@ Prev / Enter / Next  (1/3)
 ```
 
 Arriba va una etiqueta (`meta`), luego el título, luego tres renglones de descripción, y abajo el número de página.
+
+### Cómo se ve un Dialog
+
+```
+[ Warning ]
+Bateria baja
+Continuar?
+
+
+  Si      > No <
+
+---   Prev / Enter / Next   ---
+```
+
+Arriba va el título, luego hasta 4 renglones de mensaje, y en el renglón 6 los botones en fila. El botón elegido va entre `>` y `<`.
 
 ## Cómo se usa
 
@@ -251,11 +267,28 @@ int elegida = NMM::get_last_menu_response().selected; // 0 = Derecha, 1 = Izquie
 
 @dev En `Pages`, Enter siempre finaliza el menú con `selected` igual al índice de la página mostrada. `Response::items` queda vacío.
 
+### Dialog
+
+```cpp
+struct NativeMenuManager::Dialog { std::string title, content; std::vector<std::string> buttons; };
+```
+
+@nov La plantilla de **aviso**: un título, un mensaje y los textos de los botones. Con los botones laterales cambias de botón y con el del centro eliges. El mensaje puede tener varios renglones separando con `\n` (máximo 4).
+
+```cpp
+NMM::show(NMM::Dialog{"Warning", "Bateria baja\nContinuar?", {"Si", "No"}});
+NMM::wait_menu_response();
+std::string r = NMM::get_last_menu_response().text; // "Si" o "No"
+```
+
+@dev Enter finaliza el menú con `selected` igual al índice del botón y `text` con su texto. `Response::items` queda vacío. No hay salto de línea automático: el mensaje y la fila de botones se recortan a 40 caracteres. Sin botones, termina al instante con `selected = -1`.
+
 ### Response
 
 ```cpp
 struct NativeMenuManager::Response {
     int selected = -1;
+    std::string text;
     std::vector<Item> items;
 };
 ```
@@ -266,7 +299,8 @@ struct NativeMenuManager::Response {
 
 | Campo | Qué es |
 |---|---|
-| `selected` | Posición (empezando en 0) de la acción o página elegida. Vale **-1** si el menú no tuvo nada que elegir (lista sin botones o `Pages` sin páginas) o si todavía no se ha mostrado ninguno |
+| `selected` | Posición (empezando en 0) de la acción, página o botón elegido. Vale **-1** si el menú no tuvo nada que elegir (lista sin botones, `Pages` sin páginas o `Dialog` sin botones), si fue [abortado](#abort_menu) o si todavía no se ha mostrado ninguno |
+| `text` | En un `Dialog`, el texto del botón elegido. Vacío en los demás menús o si se abortó |
 | `items` | En un `MenuList`, una copia de todos los renglones con sus valores finales (en qué quedó cada interruptor y cada selector). En `Pages` está vacío |
 
 ### show
@@ -274,6 +308,7 @@ struct NativeMenuManager::Response {
 ```cpp
 static void NativeMenuManager::show(MenuList menu);
 static void NativeMenuManager::show(Pages menu);
+static void NativeMenuManager::show(Dialog menu);
 ```
 
 @nov **Muestra** el menú en la pantalla y regresa **de inmediato**, sin esperar a que el usuario elija nada. Para esperar, usa [`wait_menu_response`](#wait_menu_response). La primera vez que se usa, enciende la pantalla de LLEMU si estaba apagada.
@@ -284,6 +319,22 @@ static void NativeMenuManager::show(Pages menu);
 > @nov Si llamas a `show` mientras otro menú sigue abierto, el menú nuevo **reemplaza** al anterior. Y como el administrador toma control de los tres botones de la pantalla, cualquier otra cosa que hubieras programado para esos botones deja de funcionar.
 >
 > @dev `show` pisa el menú activo sin avisar, y `register_btn0/1/2_cb` sobrescribe cualquier callback de LLEMU que hubiera registrado tu código.
+
+### abort_menu
+
+```cpp
+static void NativeMenuManager::abort_menu();
+```
+
+@nov **Cierra el menú abierto** sin que nadie elija nada, por ejemplo si pasó mucho tiempo o el robot ya arrancó. Quien estaba esperando con [`wait_menu_response`](#wait_menu_response) continúa, y la respuesta trae `selected = -1`. Si no hay ningún menú abierto, no hace nada.
+
+@dev Toma el mutex y, si `busy`, finaliza con `selected = -1` (y `text` vacío), lo que libera a `wait_menu_response`. Es seguro llamarla desde otra tarea. Funciona con cualquier plantilla. No borra la pantalla: el último dibujo se queda hasta el siguiente `show`.
+
+```cpp
+NMM::show(NMM::Dialog{"Warning", "Elige rapido", {"Si", "No"}});
+pros::delay(5000);
+NMM::abort_menu(); // si nadie eligió, se cierra
+```
 
 ### is_menu_busy
 
