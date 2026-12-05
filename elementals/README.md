@@ -17,8 +17,7 @@ std::string limpio = Text::trim("   hola   "); // "hola"
 | [`Text`](textutils.md) | Dos herramientas para manipular texto: quitar espacios de los bordes y cortar un texto en pedazos |
 | [`NativeMenuManager`](native_menu_mgr.md) | Menús que se manejan con los tres botones de la pantalla del Brain, sin necesidad de ningún programa gráfico |
 
-> [!NOTA]
-> El **bootstrap** (el programa que arranca todos los módulos al encender el robot) también está en esta carpeta, pero todavía no está documentado.
+| [`Bootstrap`](bootstrap.md) | El arranque: revisa que todo esté listo al encender el robot (por ahora, la MicroSD) |
 
 ## Cuándo se usan
 
@@ -32,3 +31,4 @@ std::string limpio = Text::trim("   hola   "); // "hola"
 |---|---|
 | `include/nitrogen/elementals/textutils.h` | `src/nitrogen/elementals/textutils.cpp` |
 | `include/nitrogen/elementals/native_menu_mgr.hpp` | `src/nitrogen/elementals/native_menu_mgr.cpp` |
+| `include/nitrogen/elementals/bootstrap.hpp` | `src/nitrogen/elementals/bootstrap.cpp` |

@@ -10,6 +10,10 @@
 
 @dev LLEMU es el emulador LCD de PROS: 8 líneas de texto y 3 botones (`btn0`, `btn1`, `btn2`). El manager usa las líneas 0–6 para el contenido y la 7 para la leyenda de botones; recorta cada línea a 40 caracteres.
 
+@nov Si un texto (título, mensaje, renglón de lista...) trae un `\n`, el menú salta al renglón siguiente en vez de mostrar el símbolo.
+
+@dev `render` separa cada texto por `\n` en filas antes de llamar a `lcd::set_text`; lo que pase de 7 filas se corta. En un `MenuList` el scroll cuenta ítems y no filas, así que un `\n` dentro de un ítem puede tapar los de abajo.
+
 ## Los tres botones
 
 | Botón | Qué hace |
@@ -83,7 +87,7 @@ Continuar?
 ---   Prev / Enter / Next   ---
 ```
 
-Arriba va el título, luego hasta 4 renglones de mensaje, y en el renglón 6 los botones en fila. El botón elegido va entre `>` y `<`.
+Arriba va el título, luego hasta 5 renglones de mensaje, y en el renglón 6 los botones en fila. El botón elegido va entre `>` y `<`.
 
 ## Cómo se usa
 
@@ -273,7 +277,7 @@ int elegida = NMM::get_last_menu_response().selected; // 0 = Derecha, 1 = Izquie
 struct NativeMenuManager::Dialog { std::string title, content; std::vector<std::string> buttons; };
 ```
 
-@nov La plantilla de **aviso**: un título, un mensaje y los textos de los botones. Con los botones laterales cambias de botón y con el del centro eliges. El mensaje puede tener varios renglones separando con `\n` (máximo 4).
+@nov La plantilla de **aviso**: un título, un mensaje y los textos de los botones. Con los botones laterales cambias de botón y con el del centro eliges. El mensaje puede tener varios renglones separando con `\n` (máximo 5).
 
 ```cpp
 NMM::show(NMM::Dialog{"Warning", "Bateria baja\nContinuar?", {"Si", "No"}});
@@ -335,6 +339,16 @@ NMM::show(NMM::Dialog{"Warning", "Elige rapido", {"Si", "No"}});
 pros::delay(5000);
 NMM::abort_menu(); // si nadie eligió, se cierra
 ```
+
+### shutdown
+
+```cpp
+static void NativeMenuManager::shutdown();
+```
+
+@nov **Apaga el Native Menu Manager** y también la pantalla de texto (LLEMU). Si había un menú abierto, se cierra como en [`abort_menu`](#abort_menu). Si después llamas a `show`, todo se vuelve a encender solo.
+
+@dev Si `busy`, finaliza con `selected = -1`; luego llama `pros::lcd::shutdown()` (solo si estaba inicializado) y pone `inited = false` para que el siguiente `show` reinicialice LLEMU y vuelva a registrar los callbacks. Útil para liberar LLEMU o devolver los botones a otro código.
 
 ### is_menu_busy
 

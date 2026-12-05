@@ -301,9 +301,9 @@ ExtConfig::rename("log.txt", "logs/log_viejo.txt"); // la carpeta logs/ ya debe 
 
 ## Ayudas internas
 
-@nov El archivo `io.h` define unos atajos que las propias funciones usan para ahorrar escritura. Quedan disponibles en todo el programa, así que **no uses estos nombres para tus propias variables**, porque se mezclarían.
+@nov Estos atajos viven ahora en `nitrogen/utildef/extconfig.hpp` (ver [Utildef](../core/utildef.md)), y `io.h` ya lo incluye. Sirven para ahorrar escritura en las funciones que las propias funciones usan para ahorrar escritura. Quedan disponibles en todo el programa, así que **no uses estos nombres para tus propias variables**, porque se mezclarían.
 
-@dev `io.h` define macros auxiliares que quedan visibles para todo el código que incluye `Nitrogen.hpp`; evita colisiones de nombres.
+@dev Las macros auxiliares se movieron de `io.h` a `utildef/extconfig.hpp` (`io.h` incluye `utildef/utils.hpp`; `cfg.h`, `csv.h`, `runid.h` y `text.h` incluyen `extconfig.hpp`). Quedan visibles para todo el código que incluye `Nitrogen.hpp`; evita colisiones de nombres.
 
 | Nombre | Para qué sirve |
 |---|---|

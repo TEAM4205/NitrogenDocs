@@ -1,5 +1,5 @@
 [
-  { "seccion": "Core", "paginas": { "Guía del core": "core/guia.md" } },
+  { "seccion": "Core", "paginas": { "Guía del core": "core/guia.md", "Utildef": "core/utildef.md" } },
   { "seccion": "ExtConfig", "paginas": {
       "Inicio": "extconfig/README.md",
       "ExtConfig (io)": "extconfig/io.md",
@@ -11,6 +11,10 @@
   { "seccion": "Elementals", "paginas": {
       "Inicio": "elementals/README.md",
       "Text (textutils)": "elementals/textutils.md",
-      "NativeMenuManager": "elementals/native_menu_mgr.md"
+      "NativeMenuManager": "elementals/native_menu_mgr.md",
+      "Bootstrap": "elementals/bootstrap.md"
+  } },
+  { "seccion": "Sysinternals", "paginas": {
+      "Logs (io)": "sysinternals/io.md"
   } }
 ]
