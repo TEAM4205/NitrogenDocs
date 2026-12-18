@@ -8,6 +8,11 @@
       "Configs (.cfg)": "extconfig/configs.md",
       "CSV": "extconfig/csv.md"
   } },
+  { "seccion": "Archivos de Configuración", "paginas": {
+      ".rebase": "config/rebase.md",
+      ".runid": "config/runid.md",
+      "Perfiles de log": "config/profiles.md"
+  } },
   { "seccion": "Elementals", "paginas": {
       "Inicio": "elementals/README.md",
       "Text (textutils)": "elementals/textutils.md",
