@@ -121,19 +121,19 @@ Map ExtConfig::Configs::load(const char* path);
 ### save
 
 ```cpp
-bool ExtConfig::Configs::save(const char* path, const Map& cfg);
+bool ExtConfig::Configs::save(const char* path, const Map& cfg, bool styled = true);
 ```
 
-@nov Guarda los ajustes en un archivo `.cfg`. **Reemplaza el archivo** si ya existía. Los ajustes se escriben ordenados alfabéticamente, con su nombre completo (`pid.kp=0.8`).
+@nov Guarda los ajustes en un archivo `.cfg`. **Reemplaza el archivo** si ya existía. Por defecto lo escribe **ordenado y bonito**: agrupado en `[secciones]` con una línea en blanco entre cada una, como lo escribirías a mano. Con `styled = false` lo escribe plano, con el nombre completo de cada ajuste (`pid.kp=0.8`). Ver [`dump`](#dump) para un ejemplo de los dos.
 
-@dev Escribe `dump(cfg)` en `path`, truncando. Las claves con sección se guardan completas (`pid.kp=0.8`), sin cabeceras `[sección]`.
+@dev Escribe `dump(cfg, styled)` en `path`, truncando. A diferencia de `dump`, aquí `styled` viene **activado** por defecto.
 
 **Devuelve:** `true` si se guardó, `false` si falló.
 
 > [!CUIDADO]
-> @nov `save` **no conserva** los comentarios, las secciones `[...]` ni el orden de tu archivo original: escribe uno nuevo y limpio. Si tú editas el archivo a mano y le pusiste notas, no lo sobrescribas desde el robot, o esas notas se perderán.
+> @nov `save` **no conserva** los comentarios ni el orden de tu archivo original: escribe uno nuevo y limpio (las secciones las vuelve a armar él, en orden alfabético). Si tú editas el archivo a mano y le pusiste notas, no lo sobrescribas desde el robot, o esas notas se perderán.
 >
-> @dev `save` no preserva comentarios, cabeceras de sección ni orden: regenera el archivo desde el mapa. No lo uses sobre archivos que se editan a mano.
+> @dev `save` no preserva comentarios ni orden: regenera el archivo desde el mapa (con `styled`, las cabeceras se reconstruyen a partir de las claves). No lo uses sobre archivos que se editan a mano.
 
 ```cpp
 cfg["pid.kp"] = std::to_string(nuevoKp);
@@ -158,12 +158,55 @@ auto cfg = ExtConfig::Configs::parse("[pid]\nkp = 0.8\n");
 ### dump
 
 ```cpp
-std::string ExtConfig::Configs::dump(const Map& cfg);
+std::string ExtConfig::Configs::dump(const Map& cfg, bool styled = false);
 ```
 
 @nov Hace lo contrario de `parse`: convierte la lista de ajustes en un texto con el formato `.cfg`, una línea por ajuste. Si un valor empieza o termina con espacios, lo escribe entre comillas para que no se pierdan al volver a leerlo.
 
-@dev Serializa una línea `clave=valor` por entrada. Los valores con espacio inicial o final se entrecomillan para que `parse(dump(m)) == m`.
+@dev Serializa una línea `clave=valor` por entrada. Los valores con espacio inicial o final se entrecomillan para que `parse(dump(m)) == m` (en los dos modos).
+
+| `styled` | Resultado |
+|---|---|
+| `false` (por defecto en `dump`) | Plano: una línea por ajuste, con su nombre completo |
+| `true` (por defecto en `save`) | Agrupado en `[secciones]`, con una línea en blanco entre bloques |
+
+```cpp
+Map cfg;
+cfg["equipo"] = "4205A";
+cfg["pid.kp"] = "1.5";
+cfg["pid.kd"] = "0.2";
+cfg["auton.lado"] = "derecha";
+```
+
+Con `dump(cfg)` (plano):
+
+```
+auton.lado=derecha
+equipo=4205A
+pid.kd=0.2
+pid.kp=1.5
+```
+
+Con `dump(cfg, true)` (con estilo):
+
+```
+equipo=4205A
+
+[auton]
+lado=derecha
+
+[pid]
+kd=0.2
+kp=1.5
+```
+
+@nov Con estilo, los ajustes que **no** tienen sección (como `equipo`) van arriba de todo, antes de la primera `[sección]`. Si fueran después, al volver a leer el archivo quedarían metidos en esa sección.
+
+@dev Reglas de `styled`:
+- La sección es lo que va antes del **primer** punto: `a.b.c` se escribe como `[a]` con `b.c=...` (`parse` lo vuelve a juntar igual).
+- Las claves sin sección se escriben primero, sin cabecera: después de un `[..]`, `parse` les antepondría esa sección.
+- No se agrupa a mano: el `std::map` está ordenado, así que las claves de una misma sección ya vienen seguidas. Solo se escribe una cabecera cuando la sección cambia.
+- Las claves `.x` (sección vacía) y `x.` (clave vacía, que `parse` ignoraría) se escriben planas para no perderlas.
 
 > [!NOTA]
 > @nov Un valor no puede tener saltos de línea (no puede ocupar dos renglones): romperían el archivo.

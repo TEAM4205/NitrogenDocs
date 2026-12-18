@@ -16,6 +16,7 @@ Recuerda las [reglas generales](README.md#reglas-que-valen-para-todo-extconfig):
 | [`size`](#size) | ¿Cuánto pesa este archivo? |
 | [`read_all_string`](#read_all_string) | Leer todo el archivo como texto |
 | [`read_all_bytes`](#read_all_bytes) | Leer todo el archivo como datos crudos |
+| [`read_range`](#read_range) | Leer solo un pedazo del archivo (sirve con archivos enormes) |
 | [`write_all_bytes`](#write_all_bytes) | Escribir datos crudos (borra lo anterior) |
 | [`append_bytes`](#append_bytes) | Agregar datos crudos al final |
 | [`write_all_string`](#write_all_string) | Escribir texto (borra lo anterior) |
@@ -41,7 +42,7 @@ constexpr std::size_t ExtConfig::MAX_READ = 64 * 1024;
 
 @nov Es el tamaño máximo de archivo que las funciones de lectura aceptan: 64 KB (64 × 1024 bytes), más o menos una página de texto muy larga. Si un archivo es más grande, la función lo trata como vacío en vez de llenar la memoria del Brain, que es pequeña.
 
-@dev Tope en bytes de `read_all_string` y `read_all_bytes`. Un archivo vacío o mayor que `MAX_READ` devuelve vacío, para no agotar la RAM del Brain.
+@dev Tope en bytes de `read_all_string`, `read_all_bytes` y (por llamada) `read_range`. Un archivo vacío o mayor que `MAX_READ` devuelve vacío, para no agotar la RAM del Brain.
 
 ---
 
@@ -166,6 +167,36 @@ if (raw.size() == sizeof(Pose)) memcpy(&p, raw.data(), sizeof(Pose));
 @nov Ese código lee los bytes y, solo si tienen el tamaño exacto esperado, los copia de vuelta al paquete `p`.
 
 @dev Comprueba el tamaño antes del `memcpy` para no leer fuera de rango con un archivo corrupto.
+
+### read_range
+
+```cpp
+std::string ExtConfig::read_range(const char* path, long offset, size_t len);
+```
+
+@nov Lee **solo un pedazo** del archivo, sin cargarlo entero. Le dices desde qué byte empezar (`offset`, el primero es el `0`) y cuántos bytes quieres (`len`). Es la forma de mirar un archivo muy grande, como un log de muchos MB, gastando casi nada de memoria.
+
+| Parámetro | Qué es |
+|---|---|
+| `path` | La ruta del archivo |
+| `offset` | El byte donde empezar a leer (`0` = el principio) |
+| `len` | Cuántos bytes leer como máximo (se limita a [`MAX_READ`](#max_read)) |
+
+@dev Abre en binario (`"rb"`), salta con `fseek(offset)` (sin leer lo anterior, así que el costo no depende del tamaño del archivo) y hace un `fread` de `len`. Si `len` supera `MAX_READ`, se recorta a `MAX_READ`. La usa [`Text::read_lines`](text.md#read_lines) con `max`.
+
+**Devuelve:** el pedazo leído. Cerca del final del archivo trae menos de `len` bytes. Devuelve `""` si no hay tarjeta, no se pudo abrir, `offset` es negativo o está más allá del final.
+
+```cpp
+long total = ExtConfig::size("logs/log_3.log");
+std::string final = ExtConfig::read_range("logs/log_3.log", total - 200, 200); // los últimos 200 bytes
+```
+
+@nov Si pides más de lo que queda, simplemente recibes lo que haya.
+
+> [!CUIDADO]
+> @nov Los bytes son bytes, no letras ni líneas: un pedazo puede empezar o terminar en la mitad de una línea. Si necesitas líneas completas, usa [`Text::read_lines`](text.md#read_lines) con `max`.
+>
+> @dev `read_range` no entiende de líneas; corta en el byte exacto (incluso en medio de un `\r\n` o de un carácter de varios bytes).
 
 ---
 

@@ -11,11 +11,13 @@
   { "seccion": "Elementals", "paginas": {
       "Inicio": "elementals/README.md",
       "Text (textutils)": "elementals/textutils.md",
+      "Match Expression": "elementals/match.md",
       "NativeMenuManager": "elementals/native_menu_mgr.md",
       "Bootstrap": "elementals/bootstrap.md"
   } },
   { "seccion": "Sysinternals", "paginas": {
       "Logs (io)": "sysinternals/io.md",
-      "MainLog": "sysinternals/mainlog.md"
+      "MainLog": "sysinternals/mainlog.md",
+      "OtherLogs": "sysinternals/otherlogs.md"
   } }
 ]

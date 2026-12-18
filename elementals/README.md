@@ -14,10 +14,10 @@ std::string limpio = Text::trim("   hola   "); // "hola"
 
 | Parte | Para qué sirve |
 |---|---|
-| [`Text`](textutils.md) | Dos herramientas para manipular texto: quitar espacios de los bordes y cortar un texto en pedazos |
+| [`Text`](textutils.md) | Herramientas para manipular texto: quitar espacios de los bordes, cortar un texto en pedazos y buscar con patrones |
+| [`Match Expression`](match.md) | Un "regex" barato con comodines (`*`, `?`, `#`) para buscar entre líneas casi sin memoria |
 | [`NativeMenuManager`](native_menu_mgr.md) | Menús que se manejan con los tres botones de la pantalla del Brain, sin necesidad de ningún programa gráfico |
-
-| [`Bootstrap`](bootstrap.md) | El arranque: revisa que todo esté listo al encender el robot (por ahora, la MicroSD) |
+| [`Bootstrap`](bootstrap.md) | El arranque: revisa la MicroSD, lee el `.rebase`, y deja listos el `RunId` y los logs al encender el robot |
 
 ## Cuándo se usan
 
