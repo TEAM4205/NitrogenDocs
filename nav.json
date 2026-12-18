@@ -22,6 +22,7 @@
       "Bootstrap": "elementals/bootstrap.md"
   } },
   { "seccion": "Sysinternals", "paginas": {
+      "Inicio": "sysinternals/README.md",
       "Logs (io)": "sysinternals/io.md",
       "MainLog": "sysinternals/mainlog.md",
       "OtherLogs": "sysinternals/otherlogs.md"
