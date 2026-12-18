@@ -45,6 +45,7 @@ Si ya conoces estos términos, cambia a **Programador** arriba a la derecha.
 |---|---|
 | [`ExtConfig`](io.md) | Lo más básico: ver si hay tarjeta, y leer, escribir, borrar o renombrar archivos |
 | [`ExtConfig::Text`](text.md) | Trabajar con archivos de texto línea por línea |
+| [`ExtConfig::Filesystem`](filesystem.md) | Trabajar con carpetas: ver si existen, listar sus archivos y crearlas |
 | [`ExtConfig::RunId`](runid.md) | Un contador que sube cada vez que enciendes el robot, útil para ponerle nombre distinto a cada prueba |
 | [`ExtConfig::Configs`](configs.md) | Archivos `.cfg` con ajustes del robot (por ejemplo `kp = 0.8`) |
 | [`ExtConfig::CSV`](csv.md) | Tablas tipo Excel (`.csv`), por ejemplo para guardar datos del robot y verlos después en gráficas |
@@ -76,7 +77,7 @@ flowchart TD
 
 ## Reglas que valen para todo ExtConfig
 
-@nov **Las rutas empiezan en la tarjeta.** Escribir `"robot.cfg"` o `"/usd/robot.cfg"` es lo mismo: ExtConfig agrega solo el `/usd/` (que es como el Brain llama a la tarjeta) cuando falta. Pero ojo: ExtConfig **no crea carpetas**. Si quieres guardar en `logs/prueba.txt`, la carpeta `logs` ya tiene que existir en la tarjeta.
+@nov **Las rutas empiezan en la tarjeta.** Escribir `"robot.cfg"` o `"/usd/robot.cfg"` es lo mismo: ExtConfig agrega solo el `/usd/` (que es como el Brain llama a la tarjeta) cuando falta. Pero ojo: guardar en una carpeta que no existe falla. Si quieres guardar en `logs/prueba.txt`, la carpeta `logs` tiene que existir en la tarjeta, o la creas antes con [`Filesystem::ensure_path`](filesystem.md#ensure_path) (aún sin probar en un Brain real).
 
 @dev **Rutas.** Son relativas a la raíz de la SD; `resolvePath` antepone `/usd/` si falta, así que `"x"` y `"/usd/x"` son equivalentes. No se crean directorios.
 

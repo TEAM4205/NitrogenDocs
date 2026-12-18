@@ -14,6 +14,8 @@ Recuerda las [reglas generales](README.md#reglas-que-valen-para-todo-extconfig):
 | [`full_path`](#full_path) | La ruta completa de un archivo |
 | [`exists`](#exists) | ¿Existe este archivo? |
 | [`size`](#size) | ¿Cuánto pesa este archivo? |
+| [`dir_exists`](#dir_exists) | ¿Existe esta carpeta? |
+| [`list_files_string`](#list_files_string) | Los nombres de los archivos de una carpeta, en un texto |
 | [`read_all_string`](#read_all_string) | Leer todo el archivo como texto |
 | [`read_all_bytes`](#read_all_bytes) | Leer todo el archivo como datos crudos |
 | [`read_range`](#read_range) | Leer solo un pedazo del archivo (sirve con archivos enormes) |
@@ -118,6 +120,37 @@ long ExtConfig::size(const char* path);
 @dev Tamaño en bytes vía `fseek(SEEK_END)` + `ftell`.
 
 **Devuelve:** el tamaño en bytes. `0` si no hay tarjeta o el archivo no existe; `-1` si el tamaño no se pudo determinar.
+
+### dir_exists
+
+```cpp
+bool ExtConfig::dir_exists(const char* path);
+```
+
+@nov Responde a "¿existe esta carpeta?". `""` o `"/"` es la raíz de la tarjeta. Para crear carpetas que falten, mira [`Filesystem::ensure_path`](filesystem.md#ensure_path).
+
+@dev Pide la lista de la carpeta a `pros::usd::list_files` (con un buffer de 256 bytes que no se lee) y la carpeta existe si la llamada devuelve `1`. PROS rechaza rutas con `/usd/` al inicio, así que se limpia la ruta primero. Si la ruta es un archivo, no cuenta como carpeta.
+
+**Devuelve:** `true` si existe. `false` si no existe, es un archivo, o no hay tarjeta.
+
+```cpp
+if (!ExtConfig::dir_exists("logs")) { /* falta la carpeta de logs */ }
+```
+
+### list_files_string
+
+```cpp
+std::string ExtConfig::list_files_string(const char* path);
+```
+
+@nov Te da los **nombres de los archivos** de una carpeta, uno por línea. **No incluye las carpetas**, solo los archivos. Si quieres los nombres en una lista, usa [`Filesystem::list_files`](filesystem.md#list_files).
+
+@dev Wrapper de `pros::usd::list_files`: pide con un buffer de 1 KB y, si la lista llena el buffer (puede estar cortada), lo duplica y pide otra vez, hasta `MAX_READ`. Los nombres vienen separados por `\n`.
+
+**Devuelve:** el texto (`"a.txt\nb.cfg\n"`). `""` si la carpeta no existe, la ruta es un archivo, o no hay tarjeta.
+
+> [!CUIDADO]
+> @nov Una carpeta con muchísimos archivos puede quedar cortada al llegar al límite de 64 KB.
 
 ---
 
