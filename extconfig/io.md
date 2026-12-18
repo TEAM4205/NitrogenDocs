@@ -15,6 +15,7 @@ Recuerda las [reglas generales](README.md#reglas-que-valen-para-todo-extconfig):
 | [`exists`](#exists) | ¿Existe este archivo? |
 | [`size`](#size) | ¿Cuánto pesa este archivo? |
 | [`dir_exists`](#dir_exists) | ¿Existe esta carpeta? |
+| [`create_dir`](#create_dir) | Crear una carpeta |
 | [`list_files_string`](#list_files_string) | Los nombres de los archivos de una carpeta, en un texto |
 | [`read_all_string`](#read_all_string) | Leer todo el archivo como texto |
 | [`read_all_bytes`](#read_all_bytes) | Leer todo el archivo como datos crudos |
@@ -26,6 +27,7 @@ Recuerda las [reglas generales](README.md#reglas-que-valen-para-todo-extconfig):
 | [`write_bytes_atomic`](#write_bytes_atomic) | Escribir de forma extra segura |
 | [`remove`](#remove) | Borrar un archivo |
 | [`rename`](#rename) | Cambiar el nombre de un archivo |
+| [`copy_file`](#copy_file) | Copiar un archivo |
 
 > [!NOTA]
 > @nov **Texto o bytes.** Un archivo de texto contiene letras y números que una persona puede leer. Los *bytes* son los datos "crudos", la forma en que la computadora guarda las cosas por dentro. Si abres un archivo de bytes en el Bloc de notas ves símbolos raros, y está bien. Si tienes dudas, usa las funciones de texto.
@@ -136,6 +138,21 @@ bool ExtConfig::dir_exists(const char* path);
 ```cpp
 if (!ExtConfig::dir_exists("logs")) { /* falta la carpeta de logs */ }
 ```
+
+### create_dir
+
+```cpp
+bool ExtConfig::create_dir(const char* path);
+```
+
+@nov Crea **una** carpeta. La carpeta de arriba tiene que existir. Para crear una ruta completa usa [`Filesystem::ensure_path`](filesystem.md#ensure_path).
+
+@dev Si la carpeta ya existe o falta la de arriba, devuelve `false` sin tocar nada. Si no, escribe un archivo vacío `<carpeta>/.mk` (PROS no tiene `mkdir`: devuelve `ENOSYS`), intenta borrarlo con `remove` y comprueba con `dir_exists`.
+
+**Devuelve:** `true` solo si la creó ahora. `false` si ya existía, falta la de arriba, no se pudo o no hay tarjeta.
+
+> [!IMPORTANT]
+> @nov Aún no probado en un Brain real: depende de que el Brain cree la carpeta al abrir un archivo dentro. Mira [`ensure_path`](filesystem.md#ensure_path).
 
 ### list_files_string
 
@@ -359,6 +376,27 @@ bool ExtConfig::rename(const char* from, const char* to);
 
 ```cpp
 ExtConfig::rename("log.txt", "logs/log_viejo.txt"); // la carpeta logs/ ya debe existir
+```
+
+> [!IMPORTANT]
+> @nov **Hoy `rename` (y `remove`, y `write_bytes_atomic`) no funcionan en PROS 4.2**: el sistema del Brain no permite borrar ni renombrar archivos desde el programa, así que siempre devuelven `false`. Se dejan escritas para cuando PROS lo permita. Para reemplazar un archivo, escríbelo directo con `write_all_string` o `write_all_bytes`, que sí funcionan.
+>
+> @dev `_unlink` y `_link` de `libpros` (`file_system_stubs.c.o`) son stubs con `errno = ENOSYS`; `std::remove` y `std::rename` pasan por ellos. Comprobado desmontando la librería, no probado en un Brain. `write_bytes_atomic` escribe el `.tmp` y falla al renombrar, dejándolo en la tarjeta.
+
+### copy_file
+
+```cpp
+bool ExtConfig::copy_file(const char* from, const char* to);
+```
+
+@nov Copia un archivo a otro nombre o carpeta. El original se queda. **Si el destino ya existe, lo reemplaza.** Si quieres que no lo pise, usa [`Filesystem::copy_file`](filesystem.md#copy_file).
+
+@dev Lee `from` y escribe `to` por bloques de 1 KB (`fread`/`fwrite`), así que copia archivos de cualquier tamaño sin cargarlos enteros en memoria y **sin el límite de 64 KB**. Si `from` y `to` son el mismo archivo devuelve `false` (abrir el destino en `"wb"` vaciaría el origen).
+
+**Devuelve:** `true` si se copió completo. `false` si el origen no existe, la carpeta del destino no existe, es el mismo archivo, o falló la escritura.
+
+```cpp
+ExtConfig::copy_file("robot.cfg", "respaldo.cfg");
 ```
 
 ---

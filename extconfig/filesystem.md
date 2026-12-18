@@ -10,7 +10,10 @@
 |---|---|
 | [`list_files`](#list_files) | La lista de archivos de una carpeta |
 | [`dir_exists`](#dir_exists) | ¿Existe esta carpeta? |
-| [`ensure_path`](#ensure_path) | Crear las carpetas que falten |
+| [`create_dir`](#create_dir) | Crear **una** carpeta |
+| [`remove_dir`](#remove_dir) | Borrar una carpeta vacía (hoy no funciona en PROS) |
+| [`copy_file`](#copy_file) | Copiar un archivo |
+| [`ensure_path`](#ensure_path) | Crear las carpetas que falten (toda la ruta) |
 
 > [!NOTA]
 > @nov Las rutas funcionan igual que en el resto de ExtConfig: empiezan en la tarjeta. `"logs/boot"` y `"/usd/logs/boot"` son la misma carpeta. `""` o `"/"` es la raíz.
@@ -54,6 +57,58 @@ bool ExtConfig::Filesystem::dir_exists(const char* path);
 
 **Devuelve:** `true` si existe. `false` si no existe, es un archivo, o no hay tarjeta.
 
+### create_dir
+
+```cpp
+bool ExtConfig::Filesystem::create_dir(const char* path);
+```
+
+@nov Crea **una** carpeta. La carpeta de arriba tiene que existir ya: `create_dir("logs/boot")` solo funciona si `logs` existe. Si quieres crear toda la ruta de golpe, usa [`ensure_path`](#ensure_path).
+
+@dev Wrapper de [`ExtConfig::create_dir`](io.md#create_dir).
+
+**Devuelve:** `true` **solo si la creó ahora**. `false` si ya existía, si falta la carpeta de arriba, si no se pudo, o si no hay tarjeta.
+
+> [!IMPORTANT]
+> @nov Igual que `ensure_path`: **aún no está probada en un Brain real** y depende de que el Brain cree la carpeta al escribir un archivo adentro (ver la nota de [`ensure_path`](#ensure_path)). Además, la carpeta nueva puede quedar con un archivito vacío llamado `.mk` adentro; es inofensivo.
+
+### remove_dir
+
+```cpp
+bool ExtConfig::Filesystem::remove_dir(const char* path);
+```
+
+@nov Borra una carpeta **vacía**. Si no existe, o no está vacía, devuelve `false`.
+
+@dev Comprueba con `dir_exists` (para no borrar por error un archivo con ese nombre) y llama a [`ExtConfig::remove`](io.md#remove).
+
+**Devuelve:** `true` si la borró. `false` en cualquier otro caso.
+
+> [!CUIDADO]
+> @nov **Hoy esta función siempre devuelve `false`.** El sistema de PROS 4.2 no permite borrar nada de la tarjeta desde el programa (ni carpetas ni archivos). Se deja escrita para que funcione sola el día que PROS lo permita. Mientras tanto, bórralas desde el computador.
+>
+> @dev `_unlink` de `libpros` (`file_system_stubs.c.o`) es un stub que solo pone `errno = ENOSYS` y devuelve `-1`; `remove()` de newlib pasa por ahí. Lo mismo vale para [`ExtConfig::remove`](io.md#remove).
+
+### copy_file
+
+```cpp
+bool ExtConfig::Filesystem::copy_file(const char* from, const char* to, bool overwrite = false);
+```
+
+@nov Copia el archivo `from` a `to`. Si `to` ya existe **no lo pisa**, a menos que pongas `overwrite = true`. Sirve con archivos de cualquier tamaño.
+
+@dev Si `overwrite` es `false` y [`exists(to)`](io.md#exists), devuelve `false`. Si no, llama a [`ExtConfig::copy_file`](io.md#copy_file).
+
+**Devuelve:** `true` si se copió completo. `false` si el origen no existe, el destino existe (sin `overwrite`), `from` y `to` son el mismo archivo, la carpeta del destino no existe, o falló la escritura.
+
+```cpp
+ExtConfig::Filesystem::copy_file("robot.cfg", "respaldo/robot.cfg"); // la carpeta respaldo tiene que existir
+ExtConfig::Filesystem::copy_file("robot.cfg", "robot_viejo.cfg", true); // pisa si ya estaba
+```
+
+> [!NOTA]
+> @nov Esto **copia**, no mueve: el archivo original se queda. Para mover habría que borrar el original, y PROS 4.2 no permite borrar (ver [`remove_dir`](#remove_dir)).
+
 ### ensure_path
 
 ```cpp
@@ -62,7 +117,7 @@ bool ExtConfig::Filesystem::ensure_path(const char* path);
 
 @nov Se asegura de que una carpeta exista: si faltan carpetas en el camino, **las crea**. `ensure_path("logs/boot/old")` crea `logs`, luego `logs/boot` y luego `logs/boot/old`, según haga falta. Si ya existía todo, no hace nada. Úsala **antes** de guardar un archivo dentro de una carpeta que quizá no exista.
 
-@dev Recorre la ruta carpeta por carpeta. Por cada una: si `dir_exists` dice que ya está, sigue; si no, escribe un archivo vacío `<carpeta>/.mk`, lo borra, y vuelve a verificar con `dir_exists`. Si después de eso la carpeta sigue sin existir, devuelve `false` en ese punto.
+@dev Recorre la ruta carpeta por carpeta. Por cada una: si `dir_exists` dice que ya está, sigue; si no, llama [`create_dir`](#create_dir) (que escribe un archivo vacío `<carpeta>/.mk`, intenta borrarlo y verifica con `dir_exists`). Si alguna no se puede crear, devuelve `false` en ese punto.
 
 **Devuelve:** `true` si al final la carpeta existe. `false` si no pudo crearla, o no hay tarjeta. La raíz siempre devuelve `true` (con tarjeta).
 
@@ -74,7 +129,7 @@ if (ExtConfig::Filesystem::ensure_path("logs/boot")) {
 ```
 
 > [!IMPORTANT]
-> @nov **Esto aún no está probado en un Brain real.** PROS no trae una función para crear carpetas, así que `ensure_path` usa un truco: escribir un archivo dentro de la carpeta que falta, esperando que el Brain la cree por su cuenta. Si tu Brain no lo hace, `ensure_path` devuelve `false` y no se crea nada, sin romper nada más. En ese caso las carpetas hay que crearlas a mano desde el computador. Para saber si funciona en el tuyo, pulsa el botón **Filesystem** de la pestaña *Tests* de la pantalla de pruebas.
+> @nov **Esto aún no está probado en un Brain real.** PROS no trae una función para crear carpetas, así que `ensure_path` y `create_dir` usan un truco: escribir un archivo dentro de la carpeta que falta, esperando que el Brain la cree por su cuenta. Si tu Brain no lo hace, `ensure_path` devuelve `false` y no se crea nada, sin romper nada más. En ese caso las carpetas hay que crearlas a mano desde el computador. Para saber si funciona en el tuyo, pulsa el botón **Filesystem** de la pestaña *Tests* de la pantalla de pruebas.
 >
 > @dev `mkdir` y `_stat` de `libpros` son stubs que devuelven `ENOSYS` (se comprobó desmontando `file_system_stubs.c.o`), así que no hay forma POSIX de crear ni consultar carpetas. La detección se hace con `usd_list_files` (si abre la carpeta, existe). Por eso `ensure_path` verifica el resultado en vez de asumirlo.
 
