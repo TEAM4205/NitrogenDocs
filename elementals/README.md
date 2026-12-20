@@ -18,6 +18,8 @@ std::string limpio = Text::trim("   hola   "); // "hola"
 | [`Match Expression`](match.md) | Un "regex" barato con comodines (`*`, `?`, `#`) para buscar entre líneas casi sin memoria |
 | [`NativeMenuManager`](native_menu_mgr.md) | Menús que se manejan con los tres botones de la pantalla del Brain, sin necesidad de ningún programa gráfico |
 | [`Bootstrap`](bootstrap.md) | El arranque: revisa la MicroSD, lee el `.rebase`, y deja listos el `RunId` y los logs al encender el robot |
+| [`Taskmgr`](taskmgr.md) | El administrador de tareas: crea tareas con nombre y grupo, y deja listarlas, pausarlas, detenerlas o cambiarles la prioridad |
+| [`Objects`](objects.md) | La agenda de objetos: busca motores, mecanismos y clases por su nombre, y lee o cambia sus propiedades por texto |
 
 ## Cuándo se usan
 
@@ -32,3 +34,5 @@ std::string limpio = Text::trim("   hola   "); // "hola"
 | `include/nitrogen/elementals/textutils.h` | `src/nitrogen/elementals/textutils.cpp` |
 | `include/nitrogen/elementals/native_menu_mgr.hpp` | `src/nitrogen/elementals/native_menu_mgr.cpp` |
 | `include/nitrogen/elementals/bootstrap.hpp` | `src/nitrogen/elementals/bootstrap.cpp` |
+| `include/nitrogen/elementals/taskmgr.h` | `src/nitrogen/elementals/taskmgr.cpp` |
+| `include/nitrogen/elementals/objects.h` | `src/nitrogen/elementals/objects.cpp` |

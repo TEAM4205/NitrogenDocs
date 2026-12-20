@@ -19,7 +19,9 @@
       "Text (textutils)": "elementals/textutils.md",
       "Match Expression": "elementals/match.md",
       "NativeMenuManager": "elementals/native_menu_mgr.md",
-      "Bootstrap": "elementals/bootstrap.md"
+      "Bootstrap": "elementals/bootstrap.md",
+      "Taskmgr": "elementals/taskmgr.md",
+      "Objects": "elementals/objects.md"
   } },
   { "seccion": "Sysinternals", "paginas": {
       "Inicio": "sysinternals/README.md",
