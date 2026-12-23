@@ -1,32 +1,40 @@
 [
-  { "seccion": "Core", "paginas": { "Guía del core": "core/guia.md", "Utildef": "core/utildef.md" } },
-  { "seccion": "ExtConfig", "paginas": {
-      "Inicio": "extconfig/README.md",
-      "ExtConfig (io)": "extconfig/io.md",
+  { "seccion": "Inicio", "paginas": {
+      "Qué es Nitrogen": "inicio/README.md",
+      "Armar un programa": "inicio/programa.md",
+      "Mapa del proyecto": "inicio/mapa.md"
+  } },
+  { "seccion": "Elementals (cimientos)", "paginas": {
+      "Resumen": "elementals/README.md",
+      "Bootstrap (arranque)": "elementals/bootstrap.md",
+      "Taskmgr (tareas)": "elementals/taskmgr.md",
+      "Objects (objetos)": "elementals/objects.md",
+      "Text (textutils)": "elementals/textutils.md",
+      "Match Expression": "elementals/match.md",
+      "NativeMenuManager": "elementals/native_menu_mgr.md"
+  } },
+  { "seccion": "ExtConfig (MicroSD)", "paginas": {
+      "Resumen": "extconfig/README.md",
+      "Archivos (io)": "extconfig/io.md",
       "Text": "extconfig/text.md",
       "Filesystem": "extconfig/filesystem.md",
-      "RunId": "extconfig/runid.md",
       "Configs (.cfg)": "extconfig/configs.md",
-      "CSV": "extconfig/csv.md"
+      "CSV": "extconfig/csv.md",
+      "RunId": "extconfig/runid.md"
   } },
-  { "seccion": "Archivos de Configuración", "paginas": {
+  { "seccion": "Sysinternals (logs)", "paginas": {
+      "Resumen": "sysinternals/README.md",
+      "MainLog": "sysinternals/mainlog.md",
+      "OtherLogs": "sysinternals/otherlogs.md",
+      "Motor interno (io)": "sysinternals/io.md"
+  } },
+  { "seccion": "Archivos de la MicroSD", "paginas": {
       ".rebase": "config/rebase.md",
       ".runid": "config/runid.md",
       "Perfiles de log": "config/profiles.md"
   } },
-  { "seccion": "Elementals", "paginas": {
-      "Inicio": "elementals/README.md",
-      "Text (textutils)": "elementals/textutils.md",
-      "Match Expression": "elementals/match.md",
-      "NativeMenuManager": "elementals/native_menu_mgr.md",
-      "Bootstrap": "elementals/bootstrap.md",
-      "Taskmgr": "elementals/taskmgr.md",
-      "Objects": "elementals/objects.md"
-  } },
-  { "seccion": "Sysinternals", "paginas": {
-      "Inicio": "sysinternals/README.md",
-      "Logs (io)": "sysinternals/io.md",
-      "MainLog": "sysinternals/mainlog.md",
-      "OtherLogs": "sysinternals/otherlogs.md"
+  { "seccion": "Referencia interna", "paginas": {
+      "Utildef (macros)": "core/utildef.md",
+      "Cómo escribir la documentación": "core/guia.md"
   } }
 ]
